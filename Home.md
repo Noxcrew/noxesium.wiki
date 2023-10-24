@@ -4,8 +4,10 @@ This wiki has been formed over time through community contributions as new featu
 
 Server developers are welcome to submit additional patches they need, however all non-performance changes must be fully optional to use. No client-side configuration is available as behaviour should be decided by the server.
 
-# Contents
-TBD
+# Features
+- [Message Channels](https://github.com/Noxcrew/noxesium/wiki/Message-Channels)
+- [Player Heads](https://github.com/Noxcrew/noxesium/wiki/Player-Heads)
+- [Custom Sounds](https://github.com/Noxcrew/noxesium/wiki/Custom-Sounds)
 
 # Usage
 Public builds of Noxesium can be found on the [Modrinth](https://modrinth.com/mod/noxesium) page. Upcoming releases can be found on the [Releases](https://github.com/Noxcrew/noxesium/releases) page here on GitHub.
