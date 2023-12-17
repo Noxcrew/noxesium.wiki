@@ -1,7 +1,9 @@
 # General Information
 Noxesium ships with some experimental performance optimizations for UIs. These are disabled by default but available to enable in an additional tab in Sodium's video settings menu, they are currently not available without Sodium.
 
-When enabling these changes the entire UI will be drawn through Noxesium instead of vanilla, this will mean any other mods's UI elements will completely disappear for now.
+When enabling these changes the entire UI will be drawn through Noxesium instead of vanilla, this will mean any other mods's UI elements will completely disappear for now. 
+
+👉 It should be noted that Noxesium also ships some smaller performance optimizations for entity model rendering which are stable and always enabled by default. This page refers exclusively to the UI optimizations.
 
 ## Brief explaination
 Noxesium's UI performance improvements consist of completely rewriting vanilla's UI code. Vanilla has its own API for drawing GUIs, which has improved a lot since 1.19, but it still leaves a lot of optimization in terms of batching and caching on the table. Noxesium's goal is to create a new API that is fundamentally performant and makes no performance compromises. At the current state of the optimizations UI drawing takes basically no time to render, whereas in vanilla it takes increasingly more time as fps goes up since the UI is fully redrawn every frame.
