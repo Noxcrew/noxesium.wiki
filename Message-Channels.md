@@ -19,20 +19,6 @@ individual rule and how it interprets the incoming packet.
 | Index      | VarInt     | 0                   |
 | Value      | Boolean    | `false` by default. |
 
-**Global Can Place On**. Makes client in adventure able to build on blocks provided. Similar to the per-item Place On but applies to all items including the empty hand.
-
-| Field Name | Field Type     | Notes                                                                                                         |
-|------------|----------------|---------------------------------------------------------------------------------------------------------------|
-| Index      | VarInt         | 1                                                                                                             |
-| List       | List of Blocks | Example: `minecraft:grass_block` will make the client think it can place blocks on grass blocks in adventure. |
-
-**Global Can Destroy**. Makes client in adventure able to break blocks provided. Similar to the per-item Can Destroy but applies to all items including the empty hand.
-
-| Field Name | Field Type     | Notes                                                                                               |
-|------------|----------------|-----------------------------------------------------------------------------------------------------|
-| Index      | VarInt         | 2                                                                                                   |
-| Blocks     | List of Blocks | Example: `minecraft:grass_block` will make the client think it can break grass blocks in adventure. |
-
 **Held Item Name Offset**. Moves the item tooltip text in the action bar vertically. Positive values move it up.
 
 | Field Name | Field Type | Notes           |
@@ -60,3 +46,5 @@ individual rule and how it interprets the incoming packet.
 |------------|------------|---------------------|
 | Index      | VarInt     | 6                   |
 | Value      | Boolean    | `false` by default. |
+
+There exist more server rules, you can find more information about each of them in the code.
