@@ -8,7 +8,6 @@ Server developers are welcome to submit additional patches they need, however al
 - [Message Channels](https://github.com/Noxcrew/noxesium/wiki/Message-Channels)
 - [Player Heads](https://github.com/Noxcrew/noxesium/wiki/Player-Heads)
 - [Custom Sounds](https://github.com/Noxcrew/noxesium/wiki/Custom-Sounds)
-- [Experimental Performance Optimizations](https://github.com/Noxcrew/noxesium/wiki/Experimental-Performance-Optimizations)
 
 # Usage
 Public builds of Noxesium can be found on the [Modrinth](https://modrinth.com/mod/noxesium) page. Upcoming releases can be found on the [Releases](https://github.com/Noxcrew/noxesium/releases) page here on GitHub.
