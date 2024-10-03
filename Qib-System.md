@@ -49,5 +49,7 @@ You can find examples on how to configure entity rules in the [provided Paper im
 
 It is also recommended that you make the interaction entities invisible which hides them from F3+B. This prevents players from easily seeing where all hitboxes are.
 
+A debug viewer is built into Noxesium which you can use to debug your usage of qib entities. It can be enabled in the F3+V menu under Debug Qib System. It will show all interaction entities as highlighted and when F3+B is toggled it instead shows the state of each qib, showing you whether it has been properly recognised.
+
 ## Custom Tridents
 There is a system for using custom improved trident physics which can be used in tandem with the Qib System. This requires making various server-side modifications as both the client and server need to act differently.
