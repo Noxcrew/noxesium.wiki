@@ -1,5 +1,7 @@
 Noxesium features a system for creating custom client-side interactable objects called the Qib System. This system is particularly useful for making server-side minigames such as Ace Race (from MC Championship).
 
+The reason for needing this system is because of ping. If you model these interactable objects on the server you are going to experience a ~100ms activation delay on each of them for a large group of your players. Especially in movement games this delay will make the game feel far less fluid and far jankier. By implementing Noxesium's Qib System you can allow all players regardless of ping to have a fluid and fair experience.
+
 This system centers around individual objects called Qibs (no good term exists, so we made our own). A qib is anything with a hitbox in the world that applies some effect to a player, often related to movement. [Click Here](https://youtu.be/xQNTDq03K1M) to see a video showing a playthrough of a race map using the custom Qib System. It has a few different types of qibs:
 - Speed Boosters which give the speed effect when walked over
 - Launch Pads which send you flying in a direction when you jump on top of them
@@ -51,5 +53,42 @@ It is also recommended that you make the interaction entities invisible which hi
 
 A debug viewer is built into Noxesium which you can use to debug your usage of qib entities. It can be enabled in the F3+V menu under Debug Qib System. It will show all interaction entities as highlighted and when F3+B is toggled it instead shows the state of each qib, showing you whether it has been properly recognised.
 
-## Custom Tridents
-There is a system for using custom improved trident physics which can be used in tandem with the Qib System. This requires making various server-side modifications as both the client and server need to act differently.
+# Custom Tridents
+There is a system for using custom improved trident physics which can be used in tandem with the Qib System. This requires making various server-side modifications as both the client and server need to act differently. This system has to be enabled using the [`ENABLE_SMOOTHER_CLIENT_TRIDENT` client rule](https://github.com/Noxcrew/noxesium/blob/d22848ffdb05961dd11f8e9e4f48bb924611494f/api/src/main/java/com/noxcrew/noxesium/api/protocol/rule/ServerRuleIndices.java#L100). If you use the provided Noxesium server-side API implementation in the paper module of this repository, the server will automatically ensure that the client is running a compatible version of Noxesium that can use the smoother client trident.
+
+The smoother client trident exists because the vanilla trident has a few issues when a player has higher ping, this is caused by a few key issues in Mojang's implementation:
+- The sound effect of a trident throw is played on the server-side.
+- The entity metadata indicating a player is in the tridenting pose is set by the server. Since the pose controls the client camera this means the client's camera height does not update until the trident usage has been sent to the server and back.
+- Using the trident does not send a packet to the server, instead the activation of the trident is inferred based on how long the player has held it down for. This can cause only the client or only the server to trigger a riptide causing various visual glitches.
+
+For these reasons there is a benefit in using this smoother client trident which strips out all server-side handling of the trident and makes the client do everything. For this to work a few edits need to be made on the server:
+- Run the provided server-side [Paperweight](https://github.com/PaperMC/paperweight) patches for [Paper-API](https://github.com/Noxcrew/noxesium/blob/b60f86b251b423a2e7e87bcf7a4e37f5f9339fee/patches/api-0001-Add-client-side-trident-API.patch) and [Paper-Server](https://github.com/Noxcrew/noxesium/blob/b60f86b251b423a2e7e87bcf7a4e37f5f9339fee/patches/server-0001-Add-client-side-trident-API.patch). These entirely disable the trident behavior for anyone using the client-side trident.
+- It is recommended to implement some changes to vanilla to prevent sending an entity's POSE data back to the client itself. This is because the pose of the client player is normally updated entirely client-side, but the server unnecessarily sends this information again. Not implementing this should not prevent the trident changes from working, but it might interfere.
+- You must implement some code to trigger the riptide effect on the server whenever Noxesium sends a SERVER_RIPTIDE packet. Here is an example implementation in Kotlin using some custom extension functions that simply copies relevant parts of the vanilla code:
+```kotlin
+// Listen to the client using the riptide to trigger it on the server
+NoxesiumPackets.SERVER_RIPTIDE.addListener(this) { packet, player ->
+    val stack = player.inventory.getItem(packet.slot)?.nms ?: return@addListener
+    val holder = EnchantmentHelper.pickHighestLevel(stack, EnchantmentEffectComponents.TRIDENT_SOUND)
+        .orElse(SoundEvents.TRIDENT_THROW)
+    CraftEventFactory.callPlayerRiptideEvent(player.nms, stack, 0f, 0f, 0f)
+    player.nms.startAutoSpinAttack(20, 8.0F, stack)
+    player.world.nms.playSound(
+        player.nms,
+        player.nms,
+        holder.value() as SoundEvent,
+        SoundSource.PLAYERS,
+        1.0f,
+        1.0f,
+    )
+} 
+```
+
+The last line specifically plays the riptide noise to other players and not the player that is riptiding themselves.
+- Finally your resource pack should include a sound effect with id `noxesium:trident.ready_indicator` that plays whenever the trident is ready to throw.
+
+The client-side trident comes with the following features:
+- Everything happens instantly on the client, the sound plays and the pose updates instantly.
+- Adds an indicator sound whenever you can release the trident.
+- Changes the way the held item is rendered to reduce flickering when rapidly using the trident.
+- Adds coyote time to the trident. This allows it to be thrown for a few ticks after a player has left the water. This makes the trident feel much smoother to use as you commonly leave the water when swimming on the surface. You can customise how many ticks of coyote time are given using the [`RIPTIDE_COYOTE_TIME ` server-rule](https://github.com/Noxcrew/noxesium/blob/d22848ffdb05961dd11f8e9e4f48bb924611494f/api/src/main/java/com/noxcrew/noxesium/api/protocol/rule/ServerRuleIndices.java#L110C29-L110C49). Setting this rule to 0 will disable this feature. You can debug the feature using the Debug Qib System toggle which will show in the top left whenever coyote time is taking effect.
