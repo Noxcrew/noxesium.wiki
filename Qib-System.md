@@ -92,3 +92,5 @@ The client-side trident comes with the following features:
 - Adds an indicator sound whenever you can release the trident.
 - Changes the way the held item is rendered to reduce flickering when rapidly using the trident.
 - Adds coyote time to the trident. This allows it to be thrown for a few ticks after a player has left the water. This makes the trident feel much smoother to use as you commonly leave the water when swimming on the surface. You can customise how many ticks of coyote time are given using the [`RIPTIDE_COYOTE_TIME ` server-rule](https://github.com/Noxcrew/noxesium/blob/d22848ffdb05961dd11f8e9e4f48bb924611494f/api/src/main/java/com/noxcrew/noxesium/api/protocol/rule/ServerRuleIndices.java#L110C29-L110C49). Setting this rule to 0 will disable this feature. You can debug the feature using the Debug Qib System toggle which will show in the top left whenever coyote time is taking effect.
+
+If you've made it this far in this article, feel free to join my [Discord](discord.gg/8cguUQD6qg) where you can ask for help in the #noxesium channel.
