@@ -1,7 +1,6 @@
 ## Player Heads
 
-Noxesium supports rendering player heads into text through a custom skull component. The details of which can be found by looking into the contents
-of [the ComponentSerializerMixin file](https://github.com/Noxcrew/noxesium/blob/main/src/main/java/com/noxcrew/noxesium/mixin/client/component/ComponentSerializerMixin.java). However, since servers are often not able to introduce a new
+Noxesium supports rendering player heads into text through a custom skull component. However, since servers are often not able to introduce a new
 component type the recommended syntax to use is an optional syntax based on the [translated text component](https://minecraft.fandom.com/wiki/Raw_JSON_text_format#Translated_Text). With this syntax, if a player doesn't have Noxesium
 installed, the provided fallback will render instead. This allows servers to easily support Noxesium.
 
