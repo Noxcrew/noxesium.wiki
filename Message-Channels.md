@@ -8,43 +8,8 @@ should offer insights into their capabilities through the variable names and con
 
 ## Server Rules
 
-Server Rules are a special system similar to Game Rules but able to be modified whenever desired. Server Rule settings are cleared whenever a player disconnects from a server. These values allow a server to affect the client's state easily.
-Below is a list of every server rule currently available and their data format. While server rules have packets for setting each individual server rule can decide how the packet is decoded. As such, a detailed breakdown is provided for each
-individual rule and how it interprets the incoming packet.
+Server Rules are a special system similar to Game Rules but able to be modified whenever desired. Server Rule settings are cleared whenever a player disconnects from a server. These values allow a server to affect the client's state easily. The exact syntax of all server rules can be found in the source code. Server rules are added frequently enough that a list quickly becomes outdated.
 
-**Disable Auto Spin Attack**. Disables colliding with other entities while riptiding. This also prevents the spin attack from dealing any damage to entities moved through.
+## Entity Rules
 
-| Field Name | Field Type | Notes               |
-|------------|------------|---------------------|
-| Index      | VarInt     | 0                   |
-| Value      | Boolean    | `false` by default. |
-
-**Held Item Name Offset**. Moves the item tooltip text in the action bar vertically. Positive values move it up.
-
-| Field Name | Field Type | Notes           |
-|------------|------------|-----------------|
-| Index      | VarInt     | 3               |
-| Offset     | VarInt     | `0` by default. |
-
-**Camera Lock**. Makes the client unable to move their camera.
-
-| Field Name | Field Type | Notes               |
-|------------|------------|---------------------|
-| Index      | VarInt     | 4                   |
-| Locked     | Boolean    | `false` by default. |
-
-**Custom Music**. Disables vanilla music and adds two new sound categories: Core Music and Game Music.
-
-| Field Name | Field Type | Notes               |
-|------------|------------|---------------------|
-| Index      | VarInt     | 5                   |
-| Enabled    | Boolean    | `false` by default. |
-
-**Disable Boat Collisions**. Disables boats colliding with other entities. Similar modification is recommended on the server side to ensure behaviour congruity.
-
-| Field Name | Field Type | Notes               |
-|------------|------------|---------------------|
-| Index      | VarInt     | 6                   |
-| Value      | Boolean    | `false` by default. |
-
-There exist more server rules, you can find more information about each of them in the code.
+Entity Rules are an extension to the base server rules system. These allow setting values specific to certain entity ids. This allows you to e.g. change the color of guardian/end crystal beams, or remove the bubbles from a guardian beam.
