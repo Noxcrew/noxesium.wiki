@@ -2,7 +2,7 @@ Welcome to the Noxesium wiki! This wiki features information intended for develo
 
 This wiki has been formed over time through community contributions as new features and functionality has been added to the mod. Not all documentation may be of the same quality but we attempt to keep everything up-to-date.
 
-Server developers are welcome to submit additional patches they need, however all non-performance changes must be fully optional to use. No client-side configuration is available as behaviour should be decided by the server.
+Server developers are welcome to submit additional patches they need, feel free to open an issue to discuss your ideas.
 
 # Features
 - [Message Channels](https://github.com/Noxcrew/noxesium/wiki/Message-Channels)
