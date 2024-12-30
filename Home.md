@@ -11,10 +11,18 @@ Server developers are welcome to submit additional patches they need, however al
 - [Qib System](https://github.com/Noxcrew/noxesium/wiki/Qib-System)
 
 # Usage
-Public builds of Noxesium can be found on the [Modrinth](https://modrinth.com/mod/noxesium) page. Upcoming releases can be found on the [Releases](https://github.com/Noxcrew/noxesium/releases) page here on GitHub.
+Public builds of Noxesium are available on [Modrinth](https://modrinth.com/mod/noxesium) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/noxesium). Upcoming releases can be found on the [Releases](https://github.com/Noxcrew/noxesium/releases) page here on GitHub.
 
-To use Noxesium as a dependency you can find the artefact on our [public Maven repository](https://maven.noxcrew.com/#/public/com/noxcrew/noxesium/api).
+Developers that want to use Noxesium as a dependency can add it can find the artifact on our [public Maven repository](https://maven.noxcrew.com/#/public/com/noxcrew/noxesium/api).
 
+The following artifacts are available:
+- api: General code for interacting with Noxesium on any platform.
+- common: Client mod specific code shared between Fabric and NeoForge.
+- fabric: Fabric-specific implementation.
+- neoforge: NeoForge-specific implementation.
+- paper: Server-side API implementation for Paper.
+
+Maven:
 ```xml
 <repository>
     <id>noxcrew-maven</id>
@@ -25,6 +33,17 @@ To use Noxesium as a dependency you can find the artefact on our [public Maven r
 <dependency>
   <groupId>com.noxcrew.noxesium</groupId>
   <artifactId>api</artifactId>
-  <version>REPLACE_WITH_CURRENT_NOXESIUM_VERSION</version>
+  <version>NOXESIUM_VERSION</version>
 </dependency>
+```
+
+Gradle (Kotlin):
+```kotlin
+repositories {
+    maven("https://maven.noxcrew.com/public")
+}
+
+dependencies {
+    api("com.noxcrew.noxesium:api:NOXESIUM_VERSION")
+}
 ```
