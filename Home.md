@@ -22,7 +22,9 @@ The following artifacts are available:
 - neoforge: NeoForge-specific implementation.
 - paper: Server-side API implementation for Paper.
 
-If you intend to interact with Noxesium from a server-side fabric mod it is advised that you look into the paper implementation and copy a lot of its logic. The fabric implementation provided here is only intended for client-side usage and does not properly handle registering plugin channels when new players connect.
+The two most relevant modules for server developers are the `api` and `paper` modules. The `api` module contains generic code which you can use on any server-side software to interact with Noxesium clients. The `paper` module directly contains our own server-side implementation written in Kotlin for [Paper](https://papermc.io/) which allows you to interface with Noxesium clients. This also implements backwards compatibility for older Noxesium clients.
+
+If you intend to interact with Noxesium from a server-side Fabric mod it is advised that you look into our Paper implementation first and copy its logic. The Fabric implementation provided here is only intended for client-side usage and does not properly handle registering plugin channels when new players connect.
 
 Here are some examples for including Noxesium's API module into your Maven or Gradle project:
 
