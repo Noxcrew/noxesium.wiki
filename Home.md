@@ -17,9 +17,7 @@ Developers that want to use Noxesium as a dependency can add it can find the art
 
 The following artifacts are available:
 - api: General code for interacting with Noxesium on any platform.
-- common: Client mod specific code shared between Fabric and NeoForge.
 - fabric: Fabric-specific implementation.
-- neoforge: NeoForge-specific implementation.
 - paper: Server-side API implementation for Paper.
 
 The two most relevant modules for server developers are the `api` and `paper` modules. The `api` module contains generic code which you can use on any server-side software to interact with Noxesium clients. The `paper` module directly contains our own server-side implementation written in Kotlin for [Paper](https://papermc.io/) which allows you to interface with Noxesium clients. This also implements backwards compatibility for older Noxesium clients.
