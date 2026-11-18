@@ -5,7 +5,6 @@ This wiki has been formed over time through community contributions as new featu
 Server developers are welcome to submit additional patches they need, feel free to open an issue to discuss your ideas.
 
 # Features
-- [Message Channels](https://github.com/Noxcrew/noxesium/wiki/Message-Channels)
 - [Player Heads](https://github.com/Noxcrew/noxesium/wiki/Player-Heads)
 - [Custom Sounds](https://github.com/Noxcrew/noxesium/wiki/Custom-Sounds)
 - [Qib System](https://github.com/Noxcrew/noxesium/wiki/Qib-System)
